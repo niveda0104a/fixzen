@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixZen - Advanced Crack Healing Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <img src="logo.jpg" alt="FixZen Logo" class="logo-img" />
+                        <span class="logo-svg-fallback" style="display:none;">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="24" fill="url(#fixzen-gradient)"/>
+                                <defs>
+                                    <linearGradient id="fixzen-gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#25D366"/>
+                                        <stop offset="1" stop-color="#128C7E"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </span>
+                    </div>
+                    <h2 class="fixzen-logo-text">FixZen</h2>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link interactive-element">Home</a>
+                <a href="#about" class="nav-link interactive-element">About Us</a>
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="smartSearch" placeholder="Search features, docs..." class="search-input">
+                        <div id="searchSuggestions" class="search-suggestions"></div>
+                    </div>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-login interactive-element" onclick="openModal('login')">Login</button>
+                    <button class="btn btn-signup interactive-element" onclick="openModal('signup')">Sign Up</button>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Advanced Crack Healing Solutions</h1>
+            <p>Revolutionary liquid technology for seamless crack repair and structural restoration</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary interactive-element" onclick="openModal('signup')">Get Started</button>
+                <button class="btn btn-secondary interactive-element" onclick="scrollToFeatures()">Learn More</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item interactive-element">
+                    <span class="stat-number">99.8%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="stat-item interactive-element">
+                    <span class="stat-number">24h</span>
+                    <span class="stat-label">Healing Time</span>
+                </div>
+                <div class="stat-item interactive-element">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Our Solutions</h2>
+            <div class="features-grid">
+                <div class="feature-card interactive-element" id="liquidHealingCard" style="cursor:pointer;">
+                    <div class="feature-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Liquid Healing Technology</h3>
+                    <p>Advanced liquid compounds that penetrate deep into cracks, providing superior bonding and structural integrity restoration.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">99.8%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card interactive-element" id="crackDetectionCard" style="cursor:pointer;">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Crack Detection System</h3>
+                    <p>AI-powered detection technology that identifies cracks with millimeter precision and provides detailed analysis reports.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">0.1mm</span>
+                            <span class="stat-label">Detection Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card interactive-element" id="healingProcessCard" style="cursor:pointer;">
+                    <div class="feature-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Healing Process</h3>
+                    <p>Real-time monitoring of the healing process with progress tracking and completion time estimation.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">24h</span>
+                            <span class="stat-label">Average Healing Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section">
+        <div class="container">
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3>Need Help? Chat with Us!</h3>
+                    <p>Get instant answers about our crack healing technology</p>
+                </div>
+                <div class="chatbot-frame">
+                    <iframe 
+                        src="https://agent.jotform.com/019883c4453b7d588f3048ef736b45bd5e0d?v=2" 
+                        width="100%" 
+                        height="500" 
+                        frameborder="0" 
+                        class="chatbot-iframe"
+                        style="border-radius: 16px; border: none; background: #000;"
+                        title="FixZen Support Chatbot">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About FixZen</h2>
+                    <p>FixZen is a revolutionary company dedicated to solving structural integrity issues through advanced liquid healing technology. Our innovative solutions combine cutting-edge materials science with AI-powered detection systems to provide the most effective crack repair solutions available.</p>
+                    <p>With years of research and development, we've created a comprehensive system that not only detects cracks with unprecedented accuracy but also repairs them using our proprietary liquid compounds that restore structural integrity to original specifications.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item interactive-element">
+                        <h3>10,000+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-item interactive-element">
+                        <h3>50+</h3>
+                        <p>Countries Served</p>
+                    </div>
+                    <div class="stat-item interactive-element">
+                        <h3>99.9%</h3>
+                        <p>Customer Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <div class="logo-container">
+                        <div class="logo-icon">
+                            <svg width="30" height="24" viewBox="0 0 60 40" fill="none">
+                                <path d="M5 30 Q20 25 35 27 Q50 29 55 20" stroke="#25D366" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <path d="M8 30 Q23 25 38 27 Q53 29 58 20" stroke="#25D366" stroke-width="2" stroke-dasharray="4,4" fill="none" stroke-linecap="round"/>
+                                <path d="M55 20 L52 17 L58 20 L52 23 Z" fill="#25D366"/>
+                            </svg>
+                        </div>
+                        <h3>FixZen</h3>
+                    </div>
+                </div>
+                <h2 id="modal-title">Sign Up</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="Email Address" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="signup-contact" placeholder="Contact Number" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary interactive-element">
+                        <span>Send OTP</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <!-- OTP Form -->
+                <form id="otp-form" class="auth-form" style="display: none;">
+                    <div class="otp-container">
+                        <h3>Enter Verification Code</h3>
+                        <p>We've sent a 6-digit code to your email</p>
+                        <div class="otp-inputs">
+                            <input type="text" maxlength="1" class="otp-input" data-index="0">
+                            <input type="text" maxlength="1" class="otp-input" data-index="1">
+                            <input type="text" maxlength="1" class="otp-input" data-index="2">
+                            <input type="text" maxlength="1" class="otp-input" data-index="3">
+                            <input type="text" maxlength="1" class="otp-input" data-index="4">
+                            <input type="text" maxlength="1" class="otp-input" data-index="5">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary interactive-element">
+                        <span>Verify & Sign Up</span>
+                        <i class="fas fa-check"></i>
+                    </button>
+                    <button type="button" class="btn btn-secondary interactive-element" onclick="resendOTP()">
+                        <i class="fas fa-redo"></i>
+                        <span>Resend OTP</span>
+                    </button>
+                </form>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary interactive-element">
+                        <span>Login</span>
+                        <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+
+                <!-- Form Toggle -->
+                <div class="form-toggle">
+                    <p id="toggle-text">Already have an account? <a href="#" onclick="toggleForm()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Floating Panel -->
+    <div id="quickActions" class="quick-actions-panel">
+        <div class="quick-actions-toggle" onclick="toggleQuickActions()">
+            <i class="fas fa-tools"></i>
+        </div>
+        <div class="quick-actions-menu">
+            <button class="quick-action-btn" onclick="showProgressTracker()" title="Track Healing Progress">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </button>
+            <button class="quick-action-btn" onclick="showPerformanceDash()" title="Performance Analytics">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Analytics</span>
+            </button>
+            <button class="quick-action-btn" onclick="toggleNotifications()" title="Smart Notifications">
+                <i class="fas fa-bell"></i>
+                <span>Alerts</span>
+            </button>
+            <button class="quick-action-btn" onclick="openModal('signup')" title="Get Started">
+                <i class="fas fa-rocket"></i>
+                <span>Start</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Progress Tracker Modal -->
+    <div id="progressModal" class="modal-overlay">
+        <div class="modal progress-modal">
+            <div class="modal-header">
+                <h2>Crack Healing Progress</h2>
+                <button class="modal-close" onclick="closeProgressModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="progress-circle" data-progress="85">
+                            <svg class="progress-ring" width="80" height="80">
+                                <circle class="progress-ring-bg" cx="40" cy="40" r="35"></circle>
+                                <circle class="progress-ring-fill" cx="40" cy="40" r="35"></circle>
+                            </svg>
+                            <div class="progress-text">85%</div>
+                        </div>
+                        <span>Overall Success</span>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-circle" data-progress="72">
+                            <svg class="progress-ring" width="80" height="80">
+                                <circle class="progress-ring-bg" cx="40" cy="40" r="35"></circle>
+                                <circle class="progress-ring-fill" cx="40" cy="40" r="35"></circle>
+                            </svg>
+                            <div class="progress-text">72%</div>
+                        </div>
+                        <span>Active Healing</span>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-circle" data-progress="94">
+                            <svg class="progress-ring" width="80" height="80">
+                                <circle class="progress-ring-bg" cx="40" cy="40" r="35"></circle>
+                                <circle class="progress-ring-fill" cx="40" cy="40" r="35"></circle>
+                            </svg>
+                            <div class="progress-text">94%</div>
+                        </div>
+                        <span>Quality Score</span>
+                    </div>
+                </div>
+                <div class="healing-timeline">
+                    <h3>Recent Healing Activities</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">2 min ago</span>
+                            <p>Crack C-125 healing completed successfully</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">15 min ago</span>
+                            <p>Started healing process for crack C-130</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-time">1 hour ago</span>
+                            <p>Quality check passed for sector A12</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance Dashboard Modal -->
+    <div id="performanceModal" class="modal-overlay">
+        <div class="modal performance-modal">
+            <div class="modal-header">
+                <h2>Performance Analytics</h2>
+                <button class="modal-close" onclick="closePerformanceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="performance-grid">
+                    <div class="perf-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Average Healing Time</h3>
+                        <span class="perf-value">18.5 hours</span>
+                        <span class="perf-change positive">↑ 12% faster</span>
+                    </div>
+                    <div class="perf-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Success Rate</h3>
+                        <span class="perf-value">99.8%</span>
+                        <span class="perf-change positive">↑ 0.3%</span>
+                    </div>
+                    <div class="perf-card">
+                        <i class="fas fa-tint"></i>
+                        <h3>Liquid Efficiency</h3>
+                        <span class="perf-value">2.4L avg</span>
+                        <span class="perf-change positive">↓ 8% usage</span>
+                    </div>
+                    <div class="perf-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Quality Score</h3>
+                        <span class="perf-value">9.4/10</span>
+                        <span class="perf-change positive">↑ 0.2 points</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Notifications Panel -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>Smart Alerts</h3>
+            <button onclick="closeNotificationPanel()">&times;</button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item priority-high">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div class="notification-content">
+                    <strong>Critical Alert</strong>
+                    <p>Crack C-140 requires immediate attention</p>
+                    <span class="notification-time">5 min ago</span>
+                </div>
+            </div>
+            <div class="notification-item priority-medium">
+                <i class="fas fa-info-circle"></i>
+                <div class="notification-content">
+                    <strong>System Update</strong>
+                    <p>Healing efficiency improved by 15%</p>
+                    <span class="notification-time">1 hour ago</span>
+                </div>
+            </div>
+            <div class="notification-item priority-low">
+                <i class="fas fa-check"></i>
+                <div class="notification-content">
+                    <strong>Maintenance Complete</strong>
+                    <p>Sector B maintenance finished</p>
+                    <span class="notification-time">3 hours ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-container">
+                            <div class="logo-icon">
+                                <img src="logo.jpg" alt="FixZen Logo" class="logo-img" />
+                                <span class="logo-svg-fallback" style="display:none;">
+                                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                        <circle cx="24" cy="24" r="24" fill="url(#fixzen-gradient)"/>
+                                        <defs>
+                                            <linearGradient id="fixzen-gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#25D366"/>
+                                                <stop offset="1" stop-color="#128C7E"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </span>
+                            </div>
+                            <h3 class="fixzen-logo-text">FixZen</h3>
+                        </div>
+                    </div>
+                    <p>Advanced crack healing solutions for a stronger tomorrow.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" class="interactive-element">Home</a></li>
+                        <li><a href="#about" class="interactive-element">About Us</a></li>
+                        <li><a href="#services" class="interactive-element">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@fixzen.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FixZen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    // Make the Liquid Healing Technology card clickable
+    document.addEventListener('DOMContentLoaded', function() {
+      var card = document.getElementById('liquidHealingCard');
+      if(card) {
+        card.addEventListener('click', function() {
+          window.location.href = 'liquid-healing.html';
+        });
+        card.addEventListener('mouseover', function() {
+          card.style.boxShadow = '0 8px 32px rgba(37,211,102,0.3)';
+          card.style.transform = 'translateY(-2px) scale(1.03)';
+        });
+        card.addEventListener('mouseout', function() {
+          card.style.boxShadow = '';
+          card.style.transform = '';
+        });
+      }
+    });
+    </script>
+</body>
+</html>

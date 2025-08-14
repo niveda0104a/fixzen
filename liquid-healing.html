@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Healing Technology - FixZen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: #000000;
+      min-height: 100vh;
+      color: #e9edef;
+      overflow-x: hidden;
+    }
+    .navbar {
+      background: rgba(37, 211, 102, 0.9);
+      color: #fff;
+      box-shadow: 0 8px 32px 0 rgba(37, 211, 102, 0.4);
+      border-bottom: 2px solid rgba(37, 211, 102, 0.8);
+      border-radius: 0;
+      opacity: 0.98;
+      animation: navbarGlow 3s infinite alternate;
+    }
+    @keyframes navbarGlow {
+      0% { box-shadow: 0 8px 32px 0 rgba(37, 211, 102, 0.3); }
+      100% { box-shadow: 0 8px 32px 0 rgba(37, 211, 102, 0.6); }
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 40px;
+      border-radius: 50%;
+    }
+    .fixzen-logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-link {
+      color: #DCF8C6;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-link.active, .nav-link:hover {
+      background: #DCF8C6;
+      color: #075E54;
+      box-shadow: 0 0 15px 3px rgba(220, 248, 198, 0.6);
+      transform: translateY(-2px);
+    }
+    .main-content {
+      max-width: 1100px;
+      margin: 48px auto 0 auto;
+      background: rgba(37, 211, 102, 0.05);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.2);
+      padding: 40px 32px 48px 32px;
+      border: 1px solid rgba(37, 211, 102, 0.6);
+      color: #e9edef;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(37, 211, 102, 0.9), rgba(37, 211, 102, 0.9), rgba(37, 211, 102, 0.9));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-align: center;
+      animation: textGlow 3s infinite alternate;
+    }
+    @keyframes textGlow {
+      0% { text-shadow: 0 4px 20px rgba(37, 211, 102, 0.2); }
+      100% { text-shadow: 0 4px 30px rgba(37, 211, 102, 0.6); }
+    }
+    .desc {
+      color: #DCF8C6;
+      margin-bottom: 32px;
+      font-size: 1.15rem;
+      text-align: center;
+      opacity: 0.95;
+    }
+    .usage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(37, 211, 102, 0.2);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+    .usage-table th, .usage-table td {
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(37, 211, 102, 0.3);
+      text-align: left;
+      color: #e9edef;
+      font-weight: 500;
+    }
+    .usage-table th {
+      background: rgba(37, 211, 102, 0.2);
+      color: #DCF8C6;
+      font-weight: 700;
+    }
+    .usage-table tr:last-child td {
+      border-bottom: none;
+    }
+    .usage-table tr:hover {
+      background: rgba(37, 211, 102, 0.1);
+      transform: scale(1.01);
+      transition: all 0.3s ease;
+    }
+    .chart-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(37, 211, 102, 0.2);
+      padding: 24px 12px 12px 12px;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+    .stat-card {
+      background: rgba(37, 211, 102, 0.1);
+      border-radius: 14px;
+      padding: 1.2rem 2rem;
+      min-width: 160px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(37, 211, 102, 0.2);
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      background: rgba(37, 211, 102, 0.2);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: rgba(37, 211, 102, 0.9);
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: rgba(37, 211, 102, 0.7);
+    }
+    .info-block {
+      background: rgba(0, 0, 0, 0.5);
+      color: #e9edef;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(37, 211, 102, 0.2);
+      border-left: 6px solid rgba(37, 211, 102, 0.8);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .info-block:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+    }
+    .cta-button {
+      background: rgba(37, 211, 102, 0.8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 2.2rem;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-button:hover {
+      background: rgba(37, 211, 102, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    }
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    .cta-button:hover::before {
+      left: 100%;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+    .modal {
+      background: #000000;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90vw;
+      padding: 2.2rem 1.5rem 1.5rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+      position: relative;
+      text-align: center;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+      color: #e9edef;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: rgba(37, 211, 102, 0.8);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .modal-close:hover {
+      color: rgba(37, 211, 102, 1);
+      transform: rotate(90deg);
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      z-index: 3000;
+      animation: slideInRight 0.4s ease;
+      max-width: 350px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .notification.success {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.9), rgba(37, 211, 102, 0.8));
+      border-color: rgba(37, 211, 102, 0.8);
+    }
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    /* Responsive */
+    @media (max-width: 700px) {
+      .main-content { padding: 16px 4px; }
+      .nav-container { flex-direction: column; height: auto; gap: 8px; }
+      .nav-menu { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.jpg" alt="FixZen Logo" class="logo-img" />
+        <span class="fixzen-logo-text">FixZen</span>
+      </div>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="#" class="nav-link active">Liquid Healing Technology</a>
+      </div>
+    </div>
+  </nav>
+
+
+
+  <div class="main-content">
+    <h1>Liquid Healing Technology</h1>
+    <div class="desc">
+      <p>This page displays all data collected from the robot on how much water was used to heal cracks. The data is shown in both tabular and graphical formats for easy analysis.</p>
+    </div>
+    
+    <!-- Info Block -->
+    <div class="info-block">
+      <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: 0.5px; color: rgba(37, 211, 102, 0.9);">What is Liquid Healing?</h2>
+      <p style="font-size: 1.08rem; opacity: 0.97;">Our advanced liquid healing technology uses proprietary compounds that penetrate deep into cracks, restoring structural integrity with unmatched efficiency. AI-powered monitoring ensures every repair is precise and long-lasting.</p>
+    </div>
+    
+    <!-- Summary Stats -->
+    <div id="lh-summary-stats" style="display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap;">
+      <div class="stat-card">
+        <div class="stat-number">99.8%</div>
+        <div class="stat-label">Success Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24h</div>
+        <div class="stat-label">Avg. Healing Time</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+    </div>
+    
+    <!-- Call to Action Button -->
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <button id="lh-popup-btn" class="cta-button">Learn More</button>
+    </div>
+    
+    <!-- Popup Modal -->
+    <div id="lh-modal-overlay" class="modal-overlay">
+      <div id="lh-modal" class="modal">
+        <button id="lh-modal-close" class="modal-close">&times;</button>
+        <h2 style="font-size:1.3rem; font-weight:700; color: rgba(37, 211, 102, 0.9); margin-bottom:0.7rem;">About Liquid Healing</h2>
+        <p style="color:#e9edef; font-size:1.05rem;">Liquid healing is a breakthrough in structural repair, using smart fluids that adapt to crack geometry and solidify for maximum strength. Our technology is eco-friendly, fast, and monitored by AI for perfect results every time.</p>
+      </div>
+    </div>
+    
+    <table class="usage-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Crack ID</th>
+          <th>Location</th>
+          <th>Water Used (L)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="usageTableBody">
+        <!-- Data will be inserted by JS -->
+      </tbody>
+    </table>
+    
+    <div class="chart-container">
+      <canvas id="waterUsageChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Example data (replace with real data as needed)
+    const usageData = [
+      { date: '2024-06-01', crackId: 'C-102', location: 'Sector A12', water: 2.5, status: 'Healed' },
+      { date: '2024-06-02', crackId: 'C-108', location: 'Sector B7', water: 3.1, status: 'Healed' },
+      { date: '2024-06-03', crackId: 'C-115', location: 'Sector C3', water: 1.8, status: 'Healing' },
+      { date: '2024-06-04', crackId: 'C-120', location: 'Sector D5', water: 2.9, status: 'Healed' },
+      { date: '2024-06-05', crackId: 'C-125', location: 'Sector E2', water: 2.2, status: 'Healing' },
+      { date: '2024-06-06', crackId: 'C-130', location: 'Sector F1', water: 3.0, status: 'Healed' }
+    ];
+
+    // Populate table with animation
+    const tableBody = document.getElementById('usageTableBody');
+    usageData.forEach((row, index) => {
+      setTimeout(() => {
+        const tr = document.createElement('tr');
+        tr.style.opacity = '0';
+        tr.style.transform = 'translateY(20px)';
+        tr.innerHTML = `<td>${row.date}</td><td>${row.crackId}</td><td>${row.location}</td><td>${row.water}</td><td>${row.status}</td>`;
+        tableBody.appendChild(tr);
+        
+        // Animate in
+        setTimeout(() => {
+          tr.style.transition = 'all 0.5s ease';
+          tr.style.opacity = '1';
+          tr.style.transform = 'translateY(0)';
+        }, 100);
+      }, index * 200);
+    });
+
+    // Prepare data for chart
+    const chartLabels = usageData.map(row => row.date + ' (' + row.crackId + ')');
+    const chartData = usageData.map(row => row.water);
+
+    // Water Usage Chart with WhatsApp green theme
+    new Chart(document.getElementById('waterUsageChart'), {
+      type: 'bar',
+      data: {
+        labels: chartLabels,
+        datasets: [{
+          label: 'Water Used (L)',
+          data: chartData,
+          backgroundColor: 'rgba(37, 211, 102, 0.8)',
+          borderColor: 'rgba(37, 211, 102, 1)',
+          borderWidth: 2,
+          borderRadius: 8,
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+          title: { 
+            display: true, 
+            text: 'Water Usage per Crack', 
+            color: 'rgba(37, 211, 102, 0.9)', 
+            font: { size: 18 } 
+          }
+        },
+        scales: {
+          x: { 
+            grid: { display: false }, 
+            ticks: { color: 'rgba(37, 211, 102, 0.8)' } 
+          },
+          y: { 
+            beginAtZero: true, 
+            grid: { color: 'rgba(37, 211, 102, 0.2)' }, 
+            ticks: { color: 'rgba(37, 211, 102, 0.8)' } 
+          }
+        }
+      }
+    });
+
+    // Enhanced popup/modal logic with animations
+    const popupBtn = document.getElementById('lh-popup-btn');
+    const modalOverlay = document.getElementById('lh-modal-overlay');
+    const modalClose = document.getElementById('lh-modal-close');
+
+    if (popupBtn && modalOverlay && modalClose) {
+      popupBtn.addEventListener('click', function() {
+        modalOverlay.style.display = 'flex';
+        modalOverlay.style.opacity = '0';
+        setTimeout(() => {
+          modalOverlay.style.opacity = '1';
+          modalOverlay.style.transition = 'opacity 0.3s ease';
+        }, 10);
+        
+        
+      });
+
+      modalClose.addEventListener('click', function() {
+        modalOverlay.style.opacity = '0';
+        setTimeout(() => {
+          modalOverlay.style.display = 'none';
+        }, 300);
+      });
+
+      modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) {
+          modalOverlay.style.opacity = '0';
+          setTimeout(() => {
+            modalOverlay.style.display = 'none';
+          }, 300);
+        }
+      });
+    }
+
+    
+  </script>
+</body>
+</html>
+

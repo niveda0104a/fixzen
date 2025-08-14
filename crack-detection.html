@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crack Detection - FixZen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <img src="logo.jpg" alt="FixZen Logo" class="logo-img" />
+          </div>
+          <h2 class="fixzen-logo-text">FixZen</h2>
+        </div>
+      </div>
+      <div class="nav-menu">
+        <a href="index.html#home" class="nav-link interactive-element">Home</a>
+        <a href="index.html#about" class="nav-link interactive-element">About Us</a>
+      </div>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="features" style="padding-top:120px;">
+    <div class="container">
+      <div class="page-header">
+        <div class="page-title"><i class="fas fa-search"></i> Crack Detection</div>
+        <div class="page-subtitle">Upload image, capture GPS and detect length/width with instant results.</div>
+      </div>
+
+      <div class="section-card" style="text-align:left;">
+        <h3 style="margin-bottom:1rem;">Upload Image and Capture GPS</h3>
+        <div class="section-grid">
+          <div>
+            <label style="display:block; margin-bottom:0.5rem; color:#DCF8C6;">Crack ID (optional)</label>
+            <input type="text" id="cdCrackId" placeholder="e.g., C-125" class="cd-input" style="width:100%; margin-bottom:0.8rem;" />
+            <label style="display:block; margin-bottom:0.5rem; color:#DCF8C6;">Crack Image</label>
+            <input type="file" id="cdImage" accept="image/*" style="width:100%;" />
+            <div style="margin-top:0.8rem; background:rgba(0,0,0,0.5); border:1px solid rgba(37,211,102,0.3); border-radius:12px; padding:0.5rem;">
+              <img id="cdPreview" alt="Preview" style="max-width:100%; border-radius:8px; display:none;" />
+            </div>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:0.5rem; color:#DCF8C6;">Location (GPS)</label>
+            <div class="form-row">
+              <div class="input-wrapper" style="padding-left:2.2rem;">
+                <i class="fas fa-location-dot" style="left:0.8rem;"></i>
+                <input id="cdLat" type="text" placeholder="Latitude" readonly class="cd-input" />
+              </div>
+              <div class="input-wrapper" style="padding-left:2.2rem;">
+                <i class="fas fa-location-arrow" style="left:0.8rem;"></i>
+                <input id="cdLng" type="text" placeholder="Longitude" readonly class="cd-input" />
+              </div>
+            </div>
+            <button class="btn btn-secondary interactive-element" style="margin-top:0.6rem;" onclick="cdUseGPS()">
+              <i class="fas fa-location-arrow"></i>
+              <span>Use GPS</span>
+            </button>
+            <div style="margin-top:1rem;">
+              <label style="display:block; margin-bottom:0.3rem; color:#DCF8C6;">Detected Dimensions</label>
+            <div class="form-row">
+                <div class="input-wrapper" style="padding-left:2.2rem;">
+                  <i class="fas fa-ruler-horizontal" style="left:0.8rem;"></i>
+                  <input id="cdLength" type="text" placeholder="Length (mm)" readonly class="cd-input" />
+                </div>
+                <div class="input-wrapper" style="padding-left:2.2rem;">
+                  <i class="fas fa-arrows-left-right" style="left:0.8rem;"></i>
+                  <input id="cdWidth" type="text" placeholder="Width (mm)" readonly class="cd-input" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; display:flex; gap:0.6rem; align-items:center;">
+          <button class="btn btn-primary interactive-element" onclick="cdAnalyze()" id="cdAnalyzeBtn">
+            <span class="loading-inline"><span class="spinner" style="display:none;"></span><span>Analyze</span></span>
+          </button>
+          <a class="btn btn-secondary interactive-element" href="index.html#features">Back</a>
+        </div>
+      </div>
+
+      <div class="section-card" style="margin-top:1rem; text-align:left;">
+        <h3 style="margin-bottom:0.8rem;">Detection Result</h3>
+        <div id="cdResult" style="font-size:0.95rem; color:#e9edef; opacity:0.95;">
+          <em>No analysis yet.</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // style helper
+    function setValue(id, v){ document.getElementById(id).value = v; }
+
+    // GPS
+    function cdUseGPS(){
+      if(!navigator.geolocation){ alert('GPS not supported'); return; }
+      navigator.geolocation.getCurrentPosition(function(pos){
+        setValue('cdLat', pos.coords.latitude.toFixed(6));
+        setValue('cdLng', pos.coords.longitude.toFixed(6));
+      }, function(){ alert('Unable to fetch GPS location'); });
+    }
+
+    // Preview
+    const cdInput = document.getElementById('cdImage');
+    if(cdInput){
+      cdInput.addEventListener('change', function(){
+        const f = this.files && this.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = function(e){
+          const img = document.getElementById('cdPreview');
+          img.src = e.target.result; img.style.display='block';
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    // Real analysis via backend
+    async function cdAnalyze(){
+      const fileInput = document.getElementById('cdImage');
+      const f = fileInput && fileInput.files && fileInput.files[0];
+      if(!f){ alert('Please upload an image first'); return; }
+      const btn = document.getElementById('cdAnalyzeBtn');
+      const spinner = btn.querySelector('.spinner');
+      spinner.style.display = 'inline-block';
+      try {
+        const form = new FormData();
+        form.append('image', f);
+        const lat = document.getElementById('cdLat').value;
+        const lng = document.getElementById('cdLng').value;
+        if(lat) form.append('latitude', lat);
+        if(lng) form.append('longitude', lng);
+        const API_BASE = localStorage.getItem('FIXZEN_API_BASE') || 'http://localhost:4000';
+        const res = await fetch(`${API_BASE}/api/analyze`, { method:'POST', body: form });
+        const data = await res.json();
+        if(!res.ok) throw new Error(data?.error || 'Analysis failed');
+        const { lengthMm, widthMm } = data.result || {};
+        if(lengthMm) setValue('cdLength', lengthMm);
+        if(widthMm) setValue('cdWidth', widthMm);
+        const result = document.getElementById('cdResult');
+        const latShow = data.result?.latitude ?? (lat || '—');
+        const lngShow = data.result?.longitude ?? (lng || '—');
+        result.innerHTML = `
+          <div class="metrics-grid">
+            <div class="metric-card"><div class="metric-label">Crack Detected</div><div class="metric-value">Yes</div></div>
+            <div class="metric-card"><div class="metric-label">Length</div><div class="metric-value">${(lengthMm ?? '—')} mm</div></div>
+            <div class="metric-card"><div class="metric-label">Width</div><div class="metric-value">${(widthMm ?? '—')} mm</div></div>
+            <div class="metric-card"><div class="metric-label">Latitude</div><div class="metric-value">${latShow}</div></div>
+            <div class="metric-card"><div class="metric-label">Longitude</div><div class="metric-value">${lngShow}</div></div>
+            <div class="metric-card"><div class="metric-label">Timestamp</div><div class="metric-value">${new Date().toLocaleString()}</div></div>
+          </div>
+        `;
+        // Optionally persist detection if Crack ID provided
+        const crackId = (document.getElementById('cdCrackId').value || '').trim();
+        if(crackId){
+          const fd = new FormData();
+          fd.append('image', f);
+          if(latShow && latShow !== '—') fd.append('latitude', latShow);
+          if(lngShow && lngShow !== '—') fd.append('longitude', lngShow);
+          if(lengthMm) fd.append('lengthMm', lengthMm);
+          if(widthMm) fd.append('widthMm', widthMm);
+          try { await fetch(`${API_BASE}/api/cracks/${encodeURIComponent(crackId)}/detections`, { method:'POST', body: fd }); } catch(_e) {}
+        }
+        spinner.style.display = 'none';
+        window.scrollTo({top:document.getElementById('cdResult').offsetTop-80, behavior:'smooth'});
+      } catch(err){
+        spinner.style.display = 'none';
+        alert(err.message || 'Analysis failed');
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
